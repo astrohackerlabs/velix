@@ -1,64 +1,84 @@
-<div align="center">
+# Velix
 
-<h1>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="logo_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="logo_light.svg">
-  <img alt="Helix" height="128" src="logo_light.svg">
-</picture>
-</h1>
+Velix is a fork of [Helix](https://github.com/helix-editor/helix), a Rust-based
+modal editor. Velix keeps Helix's architecture while exploring pragmatic
+Vim-style keybindings.
 
-[![Build status](https://github.com/helix-editor/helix/actions/workflows/build.yml/badge.svg)](https://github.com/helix-editor/helix/actions)
-[![GitHub Release](https://img.shields.io/github/v/release/helix-editor/helix)](https://github.com/helix-editor/helix/releases/latest)
-[![Documentation](https://shields.io/badge/-documentation-452859)](https://docs.helix-editor.com/)
-[![GitHub contributors](https://img.shields.io/github/contributors/helix-editor/helix)](https://github.com/helix-editor/helix/graphs/contributors)
-[![Matrix Space](https://img.shields.io/matrix/helix-community:matrix.org)](https://matrix.to/#/#helix-community:matrix.org)
-
-</div>
+The terminal binary is `vlx`.
 
 ![Screenshot](./screenshot.png)
 
-A [Kakoune](https://github.com/mawww/kakoune) / [Neovim](https://github.com/neovim/neovim) inspired editor, written in Rust.
+## Features
 
-The editing model is very heavily based on Kakoune; during development I found
-myself agreeing with most of Kakoune's design decisions.
-
-For more information, see the [website](https://helix-editor.com) or
-[documentation](https://docs.helix-editor.com/).
-
-All shortcuts/keymaps can be found [in the documentation on the website](https://docs.helix-editor.com/keymap.html).
-
-[Troubleshooting](https://github.com/helix-editor/helix/wiki/Troubleshooting)
-
-# Features
-
-- Vim-like modal editing
+- Vim-style modal editing experiments
 - Multiple selections
 - Built-in language server support
 - Smart, incremental syntax highlighting and code editing via tree-sitter
+- Helix runtime assets, themes, queries, and editor architecture
 
-Although it's primarily a terminal-based editor, I am interested in exploring
-a custom renderer (similar to Emacs) using wgpu.
+Velix is not trying to provide full Vim compatibility by default. The goal is to
+keep the parts of Helix that work well while adding practical Vim-style behavior
+where it makes the editor better.
 
-Note: Only certain languages have indentation definitions at the moment. Check
-`runtime/queries/<lang>/` for `indents.scm`.
+## Installation
 
-# Installation
+### Homebrew
 
-[Installation documentation](https://docs.helix-editor.com/install.html).
+Velix `0.1.0` is available from the Astrohacker Labs Homebrew tap:
 
-[![Packaging status](https://repology.org/badge/vertical-allrepos/helix-editor.svg?exclude_unsupported=1)](https://repology.org/project/helix-editor/versions)
+```bash
+brew tap astrohackerlabs/velix
+brew install astrohackerlabs/velix/velix
+```
 
-# Contributing
+Verify the install:
 
-Contributing guidelines can be found [here](./docs/CONTRIBUTING.md).
+```bash
+vlx --version
+vlx --health rust
+```
 
-# Getting help
+The current Homebrew formula targets macOS arm64. It installs the `vlx` binary
+and the runtime assets needed for syntax highlighting.
 
-Your question might already be answered on the [FAQ](https://github.com/helix-editor/helix/wiki/FAQ).
+### From Source
 
-Discuss the project on the community [Matrix Space](https://matrix.to/#/#helix-community:matrix.org) (make sure to join `#helix-editor:matrix.org` if you're on a client that doesn't support Matrix Spaces yet).
+Build the terminal editor from this repository:
 
-# Credits
+```bash
+cargo build --release -p helix-term
+```
 
-Thanks to [@jakenvac](https://github.com/jakenvac) for designing the logo!
+The built binary is:
+
+```bash
+target/release/vlx
+```
+
+If runtime grammars are missing, fetch and build them with:
+
+```bash
+target/release/vlx --grammar fetch
+target/release/vlx --grammar build
+```
+
+## Documentation
+
+Velix currently inherits much of Helix's documentation and runtime layout. Some
+details still refer to Helix while the fork is being adapted.
+
+- Local docs: [docs/](./docs/)
+- Homebrew release notes: [docs/homebrew.md](./docs/homebrew.md)
+- Helix documentation for inherited editor concepts:
+  <https://docs.helix-editor.com/>
+
+## Contributing
+
+Contributing guidelines are in [docs/CONTRIBUTING.md](./docs/CONTRIBUTING.md).
+
+Larger changes should be tracked through the issue and experiment workflow in
+[issues/](./issues/).
+
+## Credits
+
+Velix builds on the Helix editor project and its contributors.
